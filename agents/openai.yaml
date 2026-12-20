@@ -1,0 +1,4 @@
+interface:
+  display_name: "MG Pop 动效"
+  short_description: "把标题或文章变成纯代码高饱和 MG 动画，支持本地 Funk 配乐"
+  default_prompt: "用 $mg-pop 把我的文案做成一条带音乐的几何动效。"

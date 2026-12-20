@@ -1,0 +1,108 @@
+{
+  "duration": 6,
+  "end_fade": 0.36,
+  "music_gain_db": 0,
+  "events": [
+    {
+      "sound": "funk13",
+      "bus": "music",
+      "at": 0,
+      "src": 8,
+      "gain": -2,
+      "lp": 11500,
+      "hp": 42,
+      "fade_in": 0.022,
+      "label": "A_Funk"
+    },
+    {
+      "sound": "pop6",
+      "gain": -11,
+      "at": 0.2833333333333333,
+      "align": "peak",
+      "st": 1,
+      "label": "article",
+      "pan": 0,
+      "lp": 7500
+    },
+    {
+      "sound": "whoosh2",
+      "gain": -17,
+      "at": 1.15,
+      "align": "peak",
+      "st": -2,
+      "label": "agent swipe",
+      "pan": 0,
+      "lp": 7500
+    },
+    {
+      "sound": "pop6",
+      "gain": -12,
+      "at": 1.4166666666666667,
+      "align": "peak",
+      "st": 3,
+      "label": "clock",
+      "pan": 0,
+      "lp": 7500
+    },
+    {
+      "sound": "whoosh2",
+      "gain": -17,
+      "at": 2.6333333333333333,
+      "align": "peak",
+      "st": 1,
+      "label": "video swipe",
+      "pan": 0,
+      "lp": 7500
+    },
+    {
+      "sound": "pop6",
+      "gain": -10,
+      "at": 2.9166666666666665,
+      "align": "peak",
+      "st": 1,
+      "label": "play",
+      "pan": 0,
+      "lp": 7500
+    },
+    {
+      "sound": "pop6",
+      "gain": -13,
+      "at": 3.75,
+      "align": "peak",
+      "st": -2,
+      "label": "share left",
+      "pan": -0.45,
+      "lp": 7500
+    },
+    {
+      "sound": "pop6",
+      "gain": -12,
+      "at": 3.9166666666666665,
+      "align": "peak",
+      "st": 3,
+      "label": "share right",
+      "pan": 0.45,
+      "lp": 7500
+    },
+    {
+      "sound": "whoosh2",
+      "gain": -17,
+      "at": 4.7,
+      "align": "peak",
+      "st": -4,
+      "label": "end swipe",
+      "pan": 0,
+      "lp": 7500
+    },
+    {
+      "sound": "pop6",
+      "gain": -10,
+      "at": 5.0,
+      "align": "peak",
+      "st": 0,
+      "label": "title",
+      "pan": 0,
+      "lp": 7500
+    }
+  ]
+}
