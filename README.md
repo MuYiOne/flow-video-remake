@@ -4,7 +4,7 @@
 
 给 AI 一条参考片，再给一个新选题。先拆开头、证据和切镜，再用你自己的口播与录屏剪出一条竖屏短片。
 
-[查看 SKILL.md](./SKILL.md) · [下载本分支 ZIP](https://github.com/MuYiOne/flow-video-remake/archive/refs/heads/shorts-from-example.zip)
+[查看 SKILL.md](./SKILL.md) · [六个工具的官方入口](./TOOLS.md) · [下载 Skill 和工具清单（ZIP）](https://github.com/MuYiOne/flow-video-remake/archive/refs/heads/shorts-from-example.zip)
 
 ## 从这里开始
 
