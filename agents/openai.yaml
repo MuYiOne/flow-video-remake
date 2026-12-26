@@ -1,0 +1,13 @@
+interface:
+  display_name: 短视频选题与剪辑
+  short_description: 分析高播放样片，提取选题与剪辑规律，用自己的口播和素材剪竖屏短片
+  default_prompt: 用 $shorts-from-example 分析参考短视频，提炼选题和剪辑规则，再用我的素材制作一条 30 秒竖屏短片。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

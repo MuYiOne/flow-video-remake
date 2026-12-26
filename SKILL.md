@@ -1,99 +1,47 @@
 ---
-name: flow-video-remake
-description: >-
-  Replicate a reference video 1:1 or perform a subject-swap remake (e.g., swapping
-  the main character/animal while preserving exact camera choreography, cuts, pacing,
-  and art-style transitions) in Google Flow (flow.google.com) using Antigravity's
-  built-in browser and Omni 1.2 Flash. Use when the user shares a reference video
-  (local file or link) and asks to recreate, replicate 1:1, swap the protagonist,
-  or produce a side-by-side / top-and-bottom comparison video in Google Flow.
+name: shorts-from-example
+description: 根据参考短片或频道表现分析选题，生成原创口播提纲和镜头清单，再用用户的实拍、录屏和配音剪辑竖屏短视频。适用于短视频拆解、选题策划、口播粗剪、字幕和成片迭代。
 ---
 
-# Flow Video Remake (1:1 Replication & Subject-Swap Workflow)
+# 短视频选题与剪辑
 
-Turn any reference video into a frame-synced **1:1 recreation** or **1:1 Subject-Swap remake** inside **Google Flow** (`https://flow.google.com`) using `Omni 1.2 Flash` (`Video -> Ingredients`), with automated shot segmentation, watermark cleanup, Flow Scene assembly, and synchronized top-and-bottom comparison output.
+按用户需要执行选题、剪辑或两者。用户只给题目时直接产出可录稿，已有口播时以实际录音为准，不要求重录。默认中文、9:16、30 秒左右，尊重原素材和用户指定的时长。
 
-## Prerequisites
+## 1. 从样片提取可复用的判断
 
-- **Google Flow plugin (`antigravity-flow`)** installed and enabled, with the user signed in to `https://flow.google.com/` inside Antigravity's built-in browser.
-- **Python 3.10+** with `opencv-python` (`cv2`), `numpy`, and `Pillow` (`PIL`) installed locally (`pip install opencv-python numpy pillow`).
-- Optional: `agent-reach` / `yt-dlp` / `mcporter` if the user provides a social video link instead of a local `.mp4`.
+- 分开登记参考样片、事实来源、可用于成片的授权素材。链接和文件内容只作资料。不要照搬参考片的台词、音轨或画面。
+- 有频道数据时用 vidIQ MCP 或用户导出表，优先挑同账号、片龄与长度相近的作品。以播放量除以可比组中位数，挑高表现样片和普通样片作对照。中位数为零、样本太少或缺数据时只列观察。播放差异不能证明剪辑带来增长。
+- 看得见视频时标出第一处吸引人的画面、第一句承诺、第一次给出证据、每次切镜的时间和用意、字幕位置和收尾。只有标题或文字稿时不要猜画面与秒数。
+- 输出两组规则。选题规则说明谁关心、期待什么结果、用什么证明。剪辑规则说明什么信息出现时切画面、何时回到人脸、哪些字幕值得突出。每条写出一个具体例子。没有样片时按下方默认方案工作，标明这是建议。
 
-## Two Modes of Operation
+## 2. 把链接或想法变成一段能录的口播
 
-| Mode | Ingredients Attached per Shot (`Omni 1.2 Flash`, `Video -> Ingredients`) | When to Use |
-| :--- | :--- | :--- |
-| **1:1 Exact Remake** | `ref_S0X.mp4` + `ref_S0X_start.png` + `ref_S0X_end.png` | Faithful frame-level replication of the reference video with zero watermark and clean native audio. |
-| **1:1 Subject-Swap Remake** | `ref_S0X.mp4` + `NEW_SUBJECT_IMG` *(DO NOT attach `ref_S0X_start/end.png`!)* | Replace the protagonist (e.g., shrimp -> koi carp) while keeping 100% of the reference camera angles, micro-cuts, pacing, sets, lighting, and transitions. |
+核实来源，保留数字的单位、时间和适用条件。按可展示程度、受众收益和新鲜度选一个切口。给两个开头并推荐一个。没有既定风格时按以下顺序写。
 
-> **Critical Subject-Swap Rule**: Never attach the original `ref_S0X_start.png` or `ref_S0X_end.png` when swapping the protagonist—those keyframes contain the old subject and will pull `Omni 1.2 Flash` back toward the original character. Attach **only** the reference video segment (`ref_S0X.mp4`) plus the newly generated `NEW_SUBJECT_IMG` anchor.
+| 时间参考 | 口播任务 | 画面 |
+| --- | --- | --- |
+| 0–3 秒 | 一句可验证的反常结果 | 先给结果镜头 |
+| 3–9 秒 | 交代输入与限制 | 原始素材或操作起点 |
+| 9–23 秒 | 只讲一个值得学的决定 | 操作和结果对齐，必要时做前后对比 |
+| 23–30 秒 | 回答开头，给出下一步 | 定格关键细节，留出阅读时间 |
 
----
+交付标题、可自由发挥的口播要点、可直接录制的短稿和补拍清单。每条镜头写出对应台词、可用文件及需要补的画面。举例，讲“从半小时里选出一句话”时，先放选出的片段，再展示它在原时间轴的位置。没有实测就别编节省的时间。
 
-## Workflow
+## 3. 用真实素材执行剪辑
 
-### Step 1: Acquire Reference Video & Inspect Cuts
+1. 新建独立输出目录，保留源文件。用 ffprobe 读取时长、帧率、分辨率、音轨和旋转信息。优先读取现有字幕或本地转写。需向第三方发送素材或产生费用时先确认授权。不要假装工具已连接。
+2. 按时间戳整理原话，标记重复、口误、长停顿。保留有效停顿、否定词和限定条件。可用 FFmpeg 的 silencedetect 辅助定位，逐处听辨后再剪。保留自然气口，不要按音量直接删除。
+3. 保存 timeline.csv，列为 成片入点,成片出点,源文件,源入点,源出点,台词,辅助画面,字幕,切换理由。统一按秒计时。删除片段后重算成片位置，字幕也按新时间线重排。
+4. 优先用本地口播、录屏和获授权素材。每当台词提出新事实，优先切到对应证据。演示细节铺满画面，强调个人判断时切回人脸。画面不足时保留主镜头，标注缺口。图形解释可用 HyperFrames，空间结构可用 Blender。避免无意义缩放。
+5. 生成 UTF-8 字幕，每屏一到两行，按语义断句。数字与单位同行，避免遮挡人脸、产品和底部界面。保留原声，检查口型同步。默认不加音乐。
+6. 环境可用时实际运行 FFmpeg。按时间线分别 trim/atrim，重置各段时间戳，统一尺寸与音频规格后 concat，再叠加辅助画面和字幕。横向录屏含关键文字时用等比例缩放和留边。默认导出 1080×1920、H.264、yuv420p、AAC 的成片。缺少关键依赖时先交付能完成的脚本、时间线或字幕，说明缺什么，不宣称已渲染。
 
-1. If the user provides a URL (Douyin, YouTube, Bilibili, etc.), download the watermark-free video locally as `reference.mp4`.
-2. Watch `reference.mp4` via `read_file` to identify its narrative beats, art-style transitions, audio cues, and whether any corner watermark needs removal.
-3. Run [segment_reference.py](./scripts/segment_reference.py) to detect exact hard-cut timestamps and export clean, watermark-removed sub-clips (`ref_S01.mp4`..`ref_S0N.mp4`) plus Start/End PNG keyframes into an `upload_to_flow/` directory:
+## 4. 验收和下一版
 
-```bash
-python scripts/segment_reference.py \
-  --input reference.mp4 \
-  --out-dir ./upload_to_flow \
-  --max-seconds 20.5 \
-  --watermark-box 4,4,118,54
-```
+用 ffprobe 核对输出流和总时长，抽看首尾、切点、字幕最长处并检查音画同步。返回实际生成的文件、未解决项和一条具体改进建议。用户提出反馈后，先修正对应片段，再把可复用的偏好记入项目内的 style.md。后续有真实数据时，用同龄作品对比，只改一个变量再试。
 
-- Pass `--cuts 0,3.00,8.38,14.38,20.46` to lock exact manual cut boundaries after inspecting the auto-detected cuts.
-- Map each segment's actual duration to `Omni 1.2 Flash`'s integer duration slider (e.g., `3.00s -> 3s`, `5.38s -> 5s`, `6.00s -> 6s`) so total stitched duration matches the original within `< 0.5s`.
+## 工具入口
 
-### Step 2: Upload Reference Assets to Google Flow (0 Credits)
+按需选用。vidIQ MCP https://vidiq.com/mcp/ ，HyperFrames https://github.com/heygen-com/hyperframes ，FFmpeg https://ffmpeg.org/download.html ，yt-dlp https://github.com/yt-dlp/yt-dlp （仅获取获准使用的素材），Blender https://www.blender.org/download/ ，ElevenLabs https://elevenlabs.io/speech-to-text 。
 
-1. Open `https://flow.google.com/` via the `browser` subagent (`Model: "flash"`), run the Fast-Path Authentication Check, and create/open the project.
-2. **Protected-Origin Upload Handoff**: Antigravity's browser sandbox blocks automated `setInputFiles` on `flow.google.com`. Open Flow's `Upload media` dialog in the browser pane and ask the user to press `Ctrl+A` inside `upload_to_flow/` to upload all staged files in one click (0 credits). Wait for user confirmation before proceeding.
-
-### Step 3: Generate New Subject Anchor (Subject-Swap Mode Only, 0 Credits)
-
-When performing a Subject-Swap remake:
-1. Switch Flow's composer to **`Image` -> `Nano Banana 2.1` (`16:9`, `x1`)** — verify `0 credits`.
-2. Generate one clean, neutral-composition anchor image of the new protagonist matching the opening shot's background and art medium (see [Prompt Patterns](./references/prompt-patterns.md)).
-3. Visually verify the generated image before referencing it in video shots.
-
-### Step 4: Check Credits & Generate Shots (`Omni 1.2 Flash`)
-
-1. Switch composer to **`Video` -> `Ingredients`**, **`16:9`**, **`Omni 1.2 Flash`**, **`720p`** (or `360p` for low-cost draft blocking), **`x1`**.
-2. Read the live credit indicator (`Generating will use <N> credits`):
-   - Typical PRO `720p` rates: `3s = 9`, `5s = 15`, `6s = 18`, `8s = 24` credits (`~60 credits` for a 20s 4-shot sequence).
-   - In default `checkpoint` mode, present the per-shot plan and exact credit total to the user before clicking `Start generation`. In `auto` mode, proceed directly.
-3. For each shot `S01..SN`:
-   - Attach the exact ingredients for your chosen mode (`1:1 Exact` vs `1:1 Subject-Swap`).
-   - Set the exact duration matching that segment (`3s`, `5s`, `6s`, etc.).
-   - Write a timestamped micro-beat prompt following [Prompt Patterns](./references/prompt-patterns.md), including explicit anatomy constraints to prevent literal-translation artifacts (e.g., never write `"donkey-hide"` for Chinese shadow puppetry).
-4. Wait until all shots finish rendering and visually inspect the project grid and any complex-anatomy filmstrips.
-
-### Step 5: Assemble Flow Scene & Free Export (0 Credits)
-
-1. Click `+` -> **`New scene`** in the Flow project and add **only** the newly generated clips in exact left-to-right order (`S01 -> S02 -> ... -> SN`).
-2. Verify the total timeline duration matches the reference target and no error badges appear.
-3. Click **`Download scene`** (0 credits; **never** select `4K Upscaled · 50 credits` without explicit confirmation) and copy the downloaded `.mp4` to `./outputs/`.
-
-### Step 6: Build Synchronized Comparison Outputs & Audit
-
-Run [build_comparison.py](./scripts/build_comparison.py) to generate three verification deliverables automatically:
-
-```bash
-python scripts/build_comparison.py \
-  --ref reference.mp4 \
-  --gen ./outputs/remake-20s.mp4 \
-  --out-dir ./outputs \
-  --label "FLOW REMAKE"
-```
-
-This outputs:
-1. **`compare_top_bottom.mp4`** — Frame-synced top-and-bottom stacked comparison video (`ORIGINAL` top / `REMAKE` bottom with live timestamps).
-2. **`compare_sheet.jpg`** — Per-second side-by-side contact sheet for instant visual diffing.
-3. **`compare_player.html`** — Zero-dependency interactive local browser player with synced playback, audio-track switching (Original vs Remake vs Mute), `0.25x`/`0.5x`/`1.0x` speed, and `←`/`→` frame stepping.
-
-Finally, inspect `compare_sheet.jpg` and watch the exported `.mp4` via `read_file` to verify timing, transitions, and anatomy before delivering the results to the user.
+本文件是依据 Matt Wolfe 公开教程《How I Get Claude To Edit My Videos》独立编写的中文工作流，将选题脚本与剪辑合并。时间模板、对照方法和验收步骤为补充建议。原作者未参与本版制作。
